@@ -20,6 +20,7 @@ It is particularly useful for cleaning up deeply nested folders from archive ext
 - **🎯 Root-Aware:** Ignores files that are already in the target root folder, moving only the files trapped inside subfolders.
 - **📋 Live Terminal Feedback:** Displays each filename in real-time as it is moved to the parent directory.
 - **⏳ Auto-Exit:** Automatically closes the terminal after 5 seconds upon completion (or immediately when any key is pressed).
+- **🔀 Collision-Safe:** If a file with the same name already exists in the parent folder, the incoming file is saved as `Name (1).ext`, `Name (2).ext`, and so on — no file is ever silently overwritten.
 
 ---
 
