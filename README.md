@@ -1,42 +1,90 @@
 <div align="center">
 
+# Unpack-Subfolders
+
+**Flatten a folder tree in one double-click — every file from every subfolder, moved up to the top.**
+
+Drop `Unpack-Subfolders.bat` into a folder, run it, and all files nested in its subdirectories are moved into that folder. Name collisions are renamed safely (`name (1).ext`, `name (2).ext`, …) instead of overwriting — and names containing `!` survive intact.
+
+[![offline 100%](https://img.shields.io/badge/offline-100%25-0b7d72)](#privacy)
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](#requirements)
+[![no telemetry](https://img.shields.io/badge/telemetry-none-0b7d72)](#privacy)
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue)](#license)
+
 English | [فارسی](README.FA.md)
 
 </div>
 
-# Folder Flattener & Subfolder Unpacker
-
-A fast, lightweight, and standalone Windows batch script designed to recursively extract and move all files from nested subdirectories directly into the parent (root) folder where the script is located.
-
-It is particularly useful for cleaning up deeply nested folders from archive extractions, consolidating multi-folder downloads, or reorganizing media albums into a single directory.
-
 ---
 
-## ✨ Features
 
-- **⚡ Fast & Native:** 100% pure Windows Batch (`.bat`) script with zero external dependencies, runtimes, or installations.
-- **🔄 Deep Recursive Scan:** Traverses all subdirectories (`for /r`) regardless of the nesting depth and brings all files up to the top level.
-- **🛡️ Self-Preserving:** Automatically identifies and skips the script file itself (`%~f0`), preventing it from being moved or disturbed.
-- **🎯 Root-Aware:** Ignores files that are already in the target root folder, moving only the files trapped inside subfolders.
-- **📋 Live Terminal Feedback:** Displays each filename in real-time as it is moved to the parent directory.
-- **⏳ Auto-Exit:** Automatically closes the terminal after 5 seconds upon completion (or immediately when any key is pressed).
-- **🔀 Collision-Safe:** If a file with the same name already exists in the parent folder, the incoming file is saved as `Name (1).ext`, `Name (2).ext`, and so on — no file is ever silently overwritten.
+## What it does
 
----
+Downloaded archives, exported projects and camera dumps love to bury files
+five folders deep. This script walks the whole tree under its own folder
+and **moves** every file it finds up into the folder the script lives in —
+one flat pile, ready to sort, rename or archive.
 
-## 🚀 How to Use
+## Features
 
-1. Save the script with a `.bat` extension (e.g., `Unpack-Subfolders.bat`).
-2. Place the `.bat` file inside the **parent folder** that contains the subfolders you want to unpack.
-3. **Double-click** the script to execute it.
-4. All files from every subfolder will be moved into this parent folder.
-5. Once completed, the window will automatically close after 5 seconds.
+- **Recursive** — every subfolder, however deep
+- **Collision-safe** — a duplicate name becomes `name (1).ext`, then `(2)`, …
+  the first free number; nothing is ever overwritten
+- **`!`-proof names** — delayed expansion stays off during the file loop, so
+  file names containing exclamation marks are moved literally
+- **Self-aware** — the script never moves itself
+- **No admin, no install, no network** — pure `cmd.exe` built-ins
+- Closes itself after 5 seconds (or any key press)
 
-> **Tip:** Empty subfolders are left behind after files are moved, allowing you to review or delete them as needed.
+<a name="requirements"></a>
+## Requirements
 
----
+Windows 10/11 (any Windows with `cmd.exe`). No administrator rights needed —
+only write permission on the folder you run it in.
 
-## 💻 System Requirements
+## Usage
 
-- **Operating System:** Windows 7, Windows 8.1, Windows 10, or Windows 11.
-- **Permissions:** Standard user privileges (Administrator access is only required if files reside in protected system paths).
+1. Copy `Unpack-Subfolders.bat` into the folder you want to flatten.
+2. Double-click it. Each moved file is echoed; renames are marked
+   `[duplicate avoided]`.
+3. Done — every file now sits in that folder.
+
+> ⚠️ **This is a move, not a copy, and there is no undo.** The original
+> folder structure is not recorded anywhere. If the structure matters,
+> copy the folder first and run the script on the copy. Empty subfolders
+> are left behind (delete them yourself once you are sure), and files the
+> script cannot access (locked or permission-denied) stay where they are.
+
+## Exactly what changes
+
+<table width="100%">
+<thead><tr><th align="left">Item</th><th align="left">Effect</th></tr></thead>
+<tbody>
+<tr><td align="left">Files in subfolders</td><td align="left"><strong>Moved</strong> into the script folder; renamed <code>name (N).ext</code> on collision</td></tr>
+<tr><td align="left">Files already in the folder</td><td align="left">Untouched</td></tr>
+<tr><td align="left">Subfolders themselves</td><td align="left">Left in place (possibly empty afterwards)</td></tr>
+<tr><td align="left">The script</td><td align="left">Never moves itself</td></tr>
+<tr><td align="left">Registry / system</td><td align="left">Nothing is touched</td></tr>
+</tbody></table>
+
+## FAQ
+
+**Can I undo it?** No — the script keeps no log of where files came from.
+Run it on a copy if you might want the tree back.
+
+**Why are empty folders still there?** By design: the script only moves
+files. Deleting folders is left to you, after a quick look.
+
+**Does it need administrator rights?** No.
+
+<a name="privacy"></a>
+## Privacy
+
+Fully offline. No network requests, no telemetry, no files written besides
+the moves you asked for.
+
+## License
+
+Released under the [Apache License 2.0](LICENSE). See [SECURITY.md](SECURITY.md)
+for the security policy and legal disclaimer; report issues through the
+repository's Issues tab.
