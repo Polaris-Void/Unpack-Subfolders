@@ -22,15 +22,38 @@ if errorlevel 1 (
     exit /b 1
 )
 
-:: Refuse obviously catastrophic locations: a drive root or a system /
-:: profile root must never be flattened by one stray "Y".
+:: Refuse obviously catastrophic locations: a drive root, a UNC
+:: share root, a system/profile root, or anywhere inside a system
+:: folder (Windows, Program Files, ProgramData, profile AppData)
+:: must never be flattened by one stray "Y".
 if "%TARGET_DIR:~3%"=="" goto :REFUSE
-for %%D in ("%USERPROFILE%\" "%SystemRoot%\" "%ProgramFiles%\" "%ProgramFiles(x86)%\") do if /i "%TARGET_DIR%"=="%%~D" goto :REFUSE
+for %%D in ("%USERPROFILE%\" "%SystemRoot%\" "%ProgramFiles%\" "%ProgramFiles(x86)%\" "%ProgramData%\" "%SystemDrive%\Users\") do if /i "%TARGET_DIR%"=="%%~D" goto :REFUSE
+:: UNC share root is \\server\share\ (4 backslashes in total);
+:: a subfolder below the share has more and is allowed.
+if not "%TARGET_DIR:~0,2%"=="\\" goto :UNC_DONE
+call :CountBackslashes
+if %BS_COUNT% LEQ 4 goto :REFUSE
+:UNC_DONE
+set "CHECK_DIR=%SystemRoot%\"
+call :IsUnder
+if "%UNDER%"=="1" goto :REFUSE
+set "CHECK_DIR=%ProgramFiles%\"
+call :IsUnder
+if "%UNDER%"=="1" goto :REFUSE
+set "CHECK_DIR=%ProgramFiles(x86)%\"
+call :IsUnder
+if "%UNDER%"=="1" goto :REFUSE
+set "CHECK_DIR=%ProgramData%\"
+call :IsUnder
+if "%UNDER%"=="1" goto :REFUSE
+set "CHECK_DIR=%USERPROFILE%\AppData\"
+call :IsUnder
+if "%UNDER%"=="1" goto :REFUSE
 goto :CONFIRM
 
 :REFUSE
 echo [ERROR] Refusing to flatten "%TARGET_DIR%".
-echo [ERROR] This looks like a drive root or a system/profile folder.
+echo [ERROR] This looks like a drive/share root or a system/profile folder.
 echo [ERROR] Copy this script into the specific folder you want to flatten.
 echo.
 timeout /t 5
@@ -132,4 +155,34 @@ if errorlevel 1 (
     set /a "MOVED+=1"
     set /a "RENAMED+=1"
 )
+goto :eof
+
+:CountBackslashes
+:: Sets BS_COUNT to the number of backslashes in TARGET_DIR.
+:: Delayed expansion is off, so "!" in the path stays literal;
+:: values travel through variables, never call arguments.
+set "BS_COUNT=0"
+set "BS_TMP=%TARGET_DIR%"
+:BS_loop
+if "%BS_TMP%"=="" goto :eof
+if "%BS_TMP:~0,1%"=="\" set /a "BS_COUNT+=1"
+set "BS_TMP=%BS_TMP:~1%"
+goto :BS_loop
+
+:IsUnder
+:: Sets UNDER=1 if TARGET_DIR starts with CHECK_DIR (which must end
+:: with a backslash), else UNDER=0. The prefix length is counted
+:: with a goto loop because a dynamic substring length cannot be
+:: written directly; only the numeric length enters the call-set.
+set "UNDER=0"
+set "LEN_TMP=%CHECK_DIR%"
+set "LEN=0"
+:LEN_loop
+if "%LEN_TMP%"=="" goto :LEN_done
+set "LEN_TMP=%LEN_TMP:~1%"
+set /a "LEN+=1"
+goto :LEN_loop
+:LEN_done
+call set "PREFIX=%%TARGET_DIR:~0,%LEN%%%"
+if /i "%PREFIX%"=="%CHECK_DIR%" set "UNDER=1"
 goto :eof

@@ -41,7 +41,8 @@ one flat pile, ready to sort, rename or archive.
   only proceeds on `Y`
 - **Honest counts** — every move is checked; the final message reports
   moved / renamed / failed, and failures are shown as `[FAIL]`
-- **No admin, no install, no network** — pure `cmd.exe` built-ins
+- **No admin, no install, no network** — only built-in Windows tools
+  (`cmd.exe` plus the `choice`/`timeout` utilities that ship with Windows)
 - Closes itself after 5 seconds (or any key press)
 
 <a name="requirements"></a>
@@ -67,7 +68,11 @@ only write permission on the folder you run it in.
 > script cannot access (locked or permission-denied) stay where they are.
 > Hidden/system files and the contents of junctions or symlinks may not
 > be traversed, so check the subfolders afterwards. As a safety net the
-> script refuses to run in a drive root or a system/profile root folder.
+> script refuses to run in a drive root, a UNC share root
+> (`\\server\share\`), a system/profile root folder, or anywhere inside
+> the Windows, Program Files, ProgramData or profile `AppData` folders.
+> Very long paths (over 260 characters) and file names outside the
+> console code page may also fail or be skipped — check afterwards.
 
 ## Exactly what changes
 
