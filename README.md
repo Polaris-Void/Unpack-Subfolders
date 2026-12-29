@@ -33,6 +33,10 @@ one flat pile, ready to sort, rename or archive.
 - **`!`-proof names** — delayed expansion stays off during the file loop, so
   file names containing exclamation marks are moved literally
 - **Self-aware** — the script never moves itself
+- **Confirmation first** — shows the folder and the no-undo warning, and
+  only proceeds on `Y`
+- **Honest counts** — every move is checked; the final message reports
+  moved / renamed / failed, and failures are shown as `[FAIL]`
 - **No admin, no install, no network** — pure `cmd.exe` built-ins
 - Closes itself after 5 seconds (or any key press)
 
@@ -45,9 +49,11 @@ only write permission on the folder you run it in.
 ## Usage
 
 1. Copy `Unpack-Subfolders.bat` into the folder you want to flatten.
-2. Double-click it. Each moved file is echoed; renames are marked
-   `[duplicate avoided]`.
-3. Done — every file now sits in that folder.
+2. Double-click it, read the warning, and confirm with `Y` (`N` cancels
+   with nothing moved). Each moved file is echoed; renames are marked
+   `[duplicate avoided]` and failures `[FAIL]`.
+3. Read the final moved/renamed/failed count — every file that could be
+   moved now sits in that folder.
 
 > ⚠️ **This is a move, not a copy, and there is no undo.** The original
 > folder structure is not recorded anywhere. If the structure matters,
