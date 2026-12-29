@@ -4,7 +4,7 @@
 
 **Flatten a folder tree in one double-click — every file from every subfolder, moved up to the top.**
 
-Drop `Unpack-Subfolders.bat` into a folder, run it, and all files nested in its subdirectories are moved into that folder. Name collisions are renamed safely (`name (1).ext`, `name (2).ext`, …) instead of overwriting — and names containing `!` survive intact.
+Drop `Unpack-Subfolders.bat` into a folder, run it, and all files nested in its subdirectories are moved into that folder. Name collisions are renamed safely (`name (1).ext`, `name (2).ext`, …) instead of overwriting — and names containing `!` or `%` survive intact.
 
 [![offline 100%](https://img.shields.io/badge/offline-100%25-0b7d72)](#privacy)
 [![zero dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](#requirements)
@@ -16,6 +16,8 @@ English | [فارسی](README.FA.md)
 </div>
 
 ---
+
+**Download (V6):** [release page](https://github.com/Polaris-Void/Unpack-Subfolders/releases/tag/V6) · [Unpack-Subfolders.bat](https://github.com/Polaris-Void/Unpack-Subfolders/releases/download/V6/Unpack-Subfolders.bat)
 
 
 ## What it does
@@ -30,8 +32,10 @@ one flat pile, ready to sort, rename or archive.
 - **Recursive** — every subfolder, however deep
 - **Collision-safe** — a duplicate name becomes `name (1).ext`, then `(2)`, …
   the first free number; nothing is ever overwritten
-- **`!`-proof names** — delayed expansion stays off during the file loop, so
-  file names containing exclamation marks are moved literally
+- **`!`/`%`-proof names** — delayed expansion stays off for the whole
+  script and names travel through variables, not call arguments, so file
+  names containing exclamation marks or percent signs are moved literally,
+  including on the collision-renaming path
 - **Self-aware** — the script never moves itself
 - **Confirmation first** — shows the folder and the no-undo warning, and
   only proceeds on `Y`
@@ -43,7 +47,8 @@ one flat pile, ready to sort, rename or archive.
 <a name="requirements"></a>
 ## Requirements
 
-Windows 10/11 (any Windows with `cmd.exe`). No administrator rights needed —
+Windows 10/11 (the script uses `choice` and `timeout`, so older Windows
+versions are not supported). No administrator rights needed —
 only write permission on the folder you run it in.
 
 ## Usage
@@ -60,6 +65,9 @@ only write permission on the folder you run it in.
 > copy the folder first and run the script on the copy. Empty subfolders
 > are left behind (delete them yourself once you are sure), and files the
 > script cannot access (locked or permission-denied) stay where they are.
+> Hidden/system files and the contents of junctions or symlinks may not
+> be traversed, so check the subfolders afterwards. As a safety net the
+> script refuses to run in a drive root or a system/profile root folder.
 
 ## Exactly what changes
 
