@@ -44,6 +44,7 @@ one flat pile, ready to sort, rename or archive.
 - **No admin, no install, no network** — only built-in Windows tools
   (`cmd.exe` plus the `choice`/`timeout` utilities that ship with Windows)
 - Closes itself after 5 seconds (or any key press)
+- Exit codes: `0` completed (including nothing to move), `1` refused/error or at least one file failed, `2` cancelled (nothing moved)
 
 <a name="requirements"></a>
 ## Requirements

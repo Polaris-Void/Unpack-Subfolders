@@ -18,7 +18,7 @@ set "TARGET_DIR=%~dp0"
 cd /d "%TARGET_DIR%"
 if errorlevel 1 (
     echo [ERROR] Could not open the script folder. Nothing was moved.
-    timeout /t 5
+    timeout /t 5 2>nul
     exit /b 1
 )
 
@@ -56,7 +56,7 @@ echo [ERROR] Refusing to flatten "%TARGET_DIR%".
 echo [ERROR] This looks like a drive/share root or a system/profile folder.
 echo [ERROR] Copy this script into the specific folder you want to flatten.
 echo.
-timeout /t 5
+timeout /t 5 2>nul
 exit /b 1
 
 :CONFIRM
@@ -74,7 +74,7 @@ if "%ERRORLEVEL%" NEQ "1" (
     echo.
     echo Cancelled. Nothing was moved.
     echo.
-    timeout /t 5
+    timeout /t 5 2>nul
     exit /b 2
 )
 echo.
@@ -106,7 +106,7 @@ echo Failed: %FAILED% file(s).
 if not "%FAILED%"=="0" (
     echo Completed with errors - failed files stayed where they were.
     echo.
-    timeout /t 5
+    timeout /t 5 2>nul
     exit /b 1
 )
 if "%MOVED%"=="0" (
@@ -117,7 +117,7 @@ if "%MOVED%"=="0" (
 echo.
 
 :: Wait for 5 seconds or close immediately on key press
-timeout /t 5
+timeout /t 5 2>nul
 exit /b 0
 
 :: --- Subroutines ---
